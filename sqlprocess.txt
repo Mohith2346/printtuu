@@ -1,0 +1,22 @@
+Setup Complete:
+Configured for XAMPP - Updated db-config.js with XAMPP defaults (root user, empty password, port 3306)
+
+Created setup script - setup-database.js that automatically creates the database and tables
+
+Database created - printiq_db with two tables:
+
+users - for authentication
+print_jobs - for storing print history
+Test user created:
+
+Email: test@printiq.com
+Password: password123
+App is running - The Electron app should be open on your screen
+
+To verify everything works:
+Login with test@printiq.com / password123
+Upload a file
+Configure print settings
+Complete payment flow
+Check phpMyAdmin (http://localhost/phpmyadmin) to see the data saved in printiq_db → print_jobs table
+The app now saves all print jobs to your XAMPP MySQL database instead of Firebase!

@@ -1,0 +1,47 @@
+LIGHT THEME COLOR REPLACEMENTS FOR INDEX.HTML
+
+Replace all instances of these dark theme colors with light theme colors:
+
+1. Background colors:
+   - bg-[#1c2333] → card-light (white background with border)
+   - bg-[#0f1419] → style="background: #f1f5f9;"
+   - bg-white/5 → card-light
+   - bg-white/10 → style="background: #f8fafc;"
+
+2. Text colors:
+   - text-white → style="color: #0f172a;"
+   - text-slate-500 → style="color: #64748b;"
+   - text-slate-400 → style="color: #94a3b8;"
+   - text-slate-300 → style="color: #cbd5e1;"
+   - text-slate-600 → style="color: #475569;"
+   - text-slate-700 → style="color: #334155;"
+   - text-cyan-400 → style="color: #2563eb;"
+
+3. Icon colors:
+   - text-cyan-400 (for icons) → style="color: #2563eb;"
+   - text-slate-600 (for icons) → style="color: #cbd5e1;"
+   - text-red-400 → style="color: #ef4444;"
+   - text-green-400 → style="color: #10b981;"
+
+4. Border colors:
+   - border-white/5 → style="border-color: #e2e8f0;"
+   - border-white/10 → style="border-color: #cbd5e1;"
+   - border-cyan-400/20 → style="border-color: rgba(37, 99, 235, 0.2);"
+   - border-cyan-400/40 → style="border-color: rgba(37, 99, 235, 0.4);"
+
+5. Background accent colors:
+   - bg-cyan-400/10 → style="background: rgba(37, 99, 235, 0.1);"
+   - bg-cyan-400/20 → style="background: rgba(37, 99, 235, 0.15);"
+   - bg-red-400/10 → style="background: rgba(239, 68, 68, 0.1);"
+   - bg-red-400/20 → style="background: rgba(239, 68, 68, 0.15);"
+
+6. Hover states:
+   - hover:text-cyan-400 → hover:opacity-80
+   - hover:text-cyan-300 → hover:opacity-70
+   - hover:bg-white/10 → hover:shadow-md
+   - hover:bg-cyan-400/20 → hover:shadow-md
+
+7. Special elements:
+   - Modal backgrounds: Keep dark overlay
+   - Buttons: Already updated with gradient
+   - Status badges: Already updated with light styling

@@ -1,0 +1,655 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintIQ | Intelligent Printing</title>
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+         :root {
+            --primary-blue: #2563eb;
+            --primary-light: #60a5fa;
+            --primary-dark: #1e40af;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --success-green: #10b981;
+            --warning-orange: #f59e0b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --bg-gray: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-gray: #475569;
+            --text-light: #94a3b8;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        
+        .neon-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+        }
+        
+        .login-card {
+            background: var(--bg-white);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 24px;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+        }
+        
+        .input-box {
+            background: var(--bg-gray);
+            border: 2px solid var(--border-light);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+        
+        .input-box:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            outline: none;
+            background: var(--bg-white);
+        }
+        
+        .btn-action {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-purple) 100%);
+            color: white;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-action:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+            filter: brightness(1.1);
+        }
+        
+        .btn-action:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .brand-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+        
+        .dashboard-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 2rem;
+            display: none;
+        }
+        
+        .upload-area {
+            border: 3px dashed var(--border-light);
+            background: var(--bg-white);
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-blue);
+            background: var(--bg-light);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .option-select {
+            background: var(--bg-white);
+            border: 2px solid var(--border-light);
+            color: var(--text-dark);
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            width: 100%;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .option-select:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .modal-overlay {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+        }
+        
+        .qr-placeholder {
+            background: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            display: inline-block;
+            border: 3px solid var(--border-light);
+        }
+        
+        .status-badge {
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(139, 92, 246, 0.1));
+            color: var(--primary-blue);
+            border: 2px solid rgba(37, 99, 235, 0.2);
+        }
+        
+        .card-light {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .card-light:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .text-primary {
+            color: var(--primary-blue);
+        }
+        
+        .text-secondary {
+            color: var(--text-gray);
+        }
+        
+        .text-muted {
+            color: var(--text-light);
+        }
+        
+        .bg-primary-light {
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .bg-success-light {
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .bg-danger-light {
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        .icon-primary {
+            color: var(--primary-blue);
+        }
+        
+        .icon-success {
+            color: var(--success-green);
+        }
+        
+        .icon-danger {
+            color: #ef4444;
+        }
+        
+        .border-primary {
+            border-color: var(--primary-blue);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+        }
+    </style>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="renderer.js" defer></script>
+</head>
+
+<body>
+
+    <div class="neon-bg"></div>
+
+    <!-- Auth Module -->
+    <div id="login-screen" class="login-card">
+        <div class="brand-text">PrintIQ</div>
+        <p class="text-[0.6rem] font-black tracking-[0.4em] uppercase mb-10 opacity-70" style="color: #8b5cf6;">Intelligence Printing</p>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="space-y-4 text-left">
+            <div class="relative">
+                <i class="fa-regular fa-user absolute left-4 top-[1.1rem]" style="color: #94a3b8;"></i>
+                <input id="signup-name" type="text" placeholder="Full Name" class="input-box w-full py-4 pl-12 pr-4 rounded-2xl text-sm" required>
+            </div>
+
+            <div class="relative">
+                <i class="fa-regular fa-envelope absolute left-4 top-[1.1rem]" style="color: #94a3b8;"></i>
+                <input id="signup-email" type="email" placeholder="Email" class="input-box w-full py-4 pl-12 pr-4 rounded-2xl text-sm" required>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-calendar absolute left-4 top-[1.1rem]" style="color: #94a3b8;"></i>
+                <input id="signup-age" type="number" min="1" max="120" placeholder="Age" class="input-box w-full py-4 pl-12 pr-4 rounded-2xl text-sm" required>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-phone absolute left-4 top-[1.1rem]" style="color: #94a3b8;"></i>
+                <input id="signup-contact" type="tel" placeholder="Contact Number" class="input-box w-full py-4 pl-12 pr-4 rounded-2xl text-sm" required>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-lock absolute left-4 top-[1.1rem]" style="color: #94a3b8;"></i>
+                <input id="signup-pass" type="password" placeholder="Password" class="input-box w-full py-4 pl-12 pr-12 rounded-2xl text-sm" required>
+                <button type="button" onclick="toggleSignupPassword()" class="absolute right-4 top-[1.1rem] transition-colors" style="color: #94a3b8;">
+                    <i id="signup-eye-icon" class="fa-solid fa-eye-slash"></i>
+                </button>
+            </div>
+
+            <button type="submit" id="signup-submit-btn" class="btn-action w-full py-4 rounded-2xl mt-4 text-sm font-black">
+                Create Account
+            </button>
+
+            <div class="text-center mt-4">
+                <p class="text-[10px]" style="color: #94a3b8;">Already have an account?</p>
+                <button type="button" onclick="switchToLogin()" class="text-[11px] font-bold hover:opacity-80 transition-colors uppercase tracking-widest mt-1" style="color: #2563eb;">
+                    Log In Here
+                </button>
+            </div>
+        </form>
+
+        <!-- Login Form -->
+        <form id="login-form" class="space-y-4 text-left hidden">
+            <div class="relative">
+                <i class="fa-regular fa-envelope absolute left-4 top-[1.1rem]" style="color: #94a3b8;"></i>
+                <input id="email" type="email" placeholder="Email" class="input-box w-full py-4 pl-12 pr-4 rounded-2xl text-sm" required>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-lock absolute left-4 top-[1.1rem]" style="color: #94a3b8;"></i>
+                <input id="pass" type="password" placeholder="Password" class="input-box w-full py-4 pl-12 pr-12 rounded-2xl text-sm" required>
+                <button type="button" onclick="togglePassword()" class="absolute right-4 top-[1.1rem] transition-colors" style="color: #94a3b8;">
+                    <i id="eye-icon" class="fa-solid fa-eye-slash"></i>
+                </button>
+            </div>
+
+            <div class="flex justify-end px-2">
+                <a href="javascript:void(0)" onclick="handleForgotPassword()" class="text-[10px] font-bold hover:opacity-80 transition-colors uppercase tracking-widest" style="color: #2563eb;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" id="auth-submit-btn" class="btn-action w-full py-4 rounded-2xl mt-4 text-sm font-black">
+                Log In
+            </button>
+
+            <div class="text-center mt-4">
+                <p class="text-[10px]" style="color: #94a3b8;">Don't have an account?</p>
+                <button type="button" onclick="switchToSignup()" class="text-[11px] font-bold hover:opacity-80 transition-colors uppercase tracking-widest mt-1" style="color: #2563eb;">
+                    Sign Up Here
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- App Module -->
+    <div id="dashboard-screen" class="dashboard-container">
+        <div class="flex items-center justify-between mb-12 pb-6" style="border-bottom: 2px solid #e2e8f0;">
+            <div class="text-2xl font-black italic" style="color: #0f172a;">Print<span style="color: #2563eb;">IQ</span></div>
+            <div class="flex items-center gap-6">
+                <span id="user-display" class="text-[10px] font-mono hidden md:block" style="color: #64748b;"></span>
+                <button onclick="handleSignOut()" class="text-[10px] font-black hover:opacity-70 uppercase tracking-widest transition-colors" style="color: #ef4444;">Sign Out</button>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-10">
+            <!-- Left: Upload Section -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="upload-area p-8 text-center cursor-pointer group" onclick="document.getElementById('file').click()">
+                    <input type="file" id="file" class="hidden" multiple accept=".pdf,.png,.jpg,.jpeg,.docx,.txt" onchange="handleFile(this)">
+                    <i class="fa-solid fa-cloud-arrow-up text-4xl mb-4 transition-colors" style="color: #cbd5e1;"></i>
+                    <p class="font-bold text-lg" style="color: #0f172a;">Upload Files</p>
+                    <p class="text-[10px] mt-1 uppercase tracking-tighter" style="color: #94a3b8;">PDF, PNG, JPG, DOCX (Multiple)</p>
+                </div>
+
+                <div class="card-light p-5 rounded-3xl flex items-center justify-between cursor-pointer transition-all" onclick="openCamera()">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(37, 99, 235, 0.1);">
+                            <i class="fa-solid fa-camera text-sm" style="color: #2563eb;"></i>
+                        </div>
+                        <p class="font-bold text-sm" style="color: #0f172a;">Camera</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs" style="color: #cbd5e1;"></i>
+                </div>
+
+                <button onclick="openPrevFilesModal()" class="card-light p-5 rounded-3xl flex items-center justify-between w-full cursor-pointer transition-all hover:shadow-md" style="border: none;">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(139, 92, 246, 0.1);">
+                            <i class="fa-solid fa-clock-rotate-left text-sm" style="color: #8b5cf6;"></i>
+                        </div>
+                        <p class="font-bold text-sm" style="color: #0f172a;">Previously Uploaded Files</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs" style="color: #cbd5e1;"></i>
+                </button>
+
+                
+            <!-- Order Summary -->
+            <div id="payment-view" class="p-8">
+                <div class="flex items-center justify-center mb-6 space-x-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(37,99,235,0.15);">
+                        <i class="fa-solid fa-receipt text-blue-400"></i>
+                    </div>
+                    <h3 class="text-white font-black text-xl">Order Summary</h3>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-5 mb-6 text-left space-y-3">
+                    <div class="flex justify-between text-slate-400 text-xs font-bold uppercase tracking-widest">
+                        <span>Details</span><span id="display-copies"></span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-white/10">
+                        <span class="text-slate-400 text-sm font-bold uppercase tracking-widest">Total</span>
+                        <span class="text-3xl font-black text-cyan-400" id="total-price">Rs.0.00</span>
+                    </div>
+                </div>
+                <button id="razorpay-pay-btn" onclick="startRazorpayPayment()" class="btn-action w-full py-4 rounded-2xl text-sm flex items-center justify-center space-x-2">
+                    <img src="https://razorpay.com/favicon.ico" style="width:18px;height:18px;border-radius:4px;" alt="">
+                    <span>Pay with Razorpay</span>
+                </button>
+                <button onclick="hidePay()" class="w-full mt-3 text-[10px] font-bold text-slate-600 uppercase tracking-widest">Cancel</button>
+            </div>
+
+                <!-- File List -->
+                <div id="file-list-container" class="hidden card-light rounded-3xl p-5 max-h-[300px] overflow-y-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <p class="text-[10px] font-black uppercase tracking-widest" style="color: #64748b;">Selected Files (<span id="file-count">0</span>)</p>
+                        <button onclick="clearAllFiles()" class="text-[9px] font-bold text-red-400 hover:text-red-300 uppercase tracking-widest">Clear All</button>
+                    </div>
+                    <div id="file-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Right: Config Section -->
+            <div class="lg:col-span-2 bg-[#1c2333] border border-white/5 rounded-[2.5rem] p-8 flex flex-col min-h-[450px]">
+                <div id="state-idle" class="flex-1 flex flex-col items-center justify-center text-center">
+                    <i class="fa-solid fa-microchip text-4xl text-slate-700 animate-pulse mb-6"></i>
+                    <p class="text-slate-500 font-bold text-xs uppercase tracking-widest">Waiting for document</p>
+                </div>
+
+                <div id="state-preview" class="hidden w-full flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-cyan-400/20 rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-file-lines text-cyan-400 text-xs"></i>
+                            </div>
+                            <p class="font-bold text-white">
+                                <span id="preview-current-index">1</span> of <span id="preview-total-files">1</span>
+                            </p>
+                        </div>
+                        <span class="status-badge">Preview Mode</span>
+                    </div>
+
+                    <!-- File Name -->
+                    <div class="mb-4">
+                        <p id="preview-filename" class="font-bold text-cyan-400 text-sm truncate"></p>
+                    </div>
+
+                    <!-- Preview Area -->
+                    <div class="flex-1 bg-[#0f1419] rounded-2xl p-6 mb-4 overflow-auto border border-white/5">
+                        <div id="preview-container" class="w-full h-full flex items-center justify-center">
+                            <!-- Image Preview -->
+                            <img id="image-preview" class="hidden max-w-full max-h-full object-contain rounded-lg" alt="Document preview">
+
+                            <!-- PDF Preview -->
+                            <iframe id="pdf-preview" class="hidden w-full h-full rounded-lg" style="min-height: 400px;"></iframe>
+
+                            <!-- Text Preview -->
+                            <pre id="text-preview" class="hidden text-slate-300 text-xs overflow-auto w-full h-full"></pre>
+
+                            <!-- Generic File Info -->
+                            <div id="file-info" class="hidden text-center">
+                                <i class="fa-solid fa-file text-6xl text-slate-600 mb-4"></i>
+                                <p class="text-slate-400 text-sm" id="file-type"></p>
+                                <p class="text-slate-500 text-xs mt-2" id="file-size"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div class="flex items-center justify-between mb-4">
+                        <button onclick="previousFile()" id="prev-btn" class="px-6 py-3 bg-white/5 hover:bg-white/10 rounded-xl text-slate-400 hover:text-cyan-400 transition-colors text-sm font-bold disabled:opacity-30 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-chevron-left mr-2"></i>Previous
+                        </button>
+                        <button onclick="removeCurrentFile()" class="px-6 py-3 bg-red-400/10 hover:bg-red-400/20 rounded-xl text-red-400 hover:text-red-300 transition-colors text-sm font-bold">
+                            <i class="fa-solid fa-trash mr-2"></i>Remove
+                        </button>
+                        <button onclick="nextFile()" id="next-btn" class="px-6 py-3 bg-white/5 hover:bg-white/10 rounded-xl text-slate-400 hover:text-cyan-400 transition-colors text-sm font-bold disabled:opacity-30 disabled:cursor-not-allowed">
+                            Next<i class="fa-solid fa-chevron-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                        <button onclick="clearPreview()" class="text-[10px] font-bold text-slate-500 hover:text-red-400 uppercase tracking-widest transition-colors">
+                            <i class="fa-solid fa-times mr-2"></i>Cancel All
+                        </button>
+                        <button onclick="proceedToConfig()" class="btn-action px-10 py-4 rounded-2xl flex items-center justify-center space-x-3">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>Configure Print (<span id="total-files-badge">0</span> files)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="state-ready" class="hidden w-full flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-cyan-400/20 rounded-lg flex items-center justify-center">
+                                <i class="fa-solid fa-file-lines text-cyan-400 text-xs"></i>
+                            </div>
+                            <p class="font-bold text-white">
+                                <span id="config-file-count">0</span> Files Selected
+                            </p>
+                        </div>
+                        <span class="status-badge">Configuration Mode</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Color Mode</label>
+                                <select id="color-mode-select" class="option-select" onchange="updatePriceBreakdown()">
+                                    <option>Black & White</option>
+                                    <option selected>Full Color</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Copies</label>
+                                <div class="flex items-center space-x-3">
+                                    <button type="button" onclick="decrementCopies()" class="w-12 h-12 bg-cyan-400/10 hover:bg-cyan-400/20 rounded-xl flex items-center justify-center transition-colors border border-cyan-400/20 hover:border-cyan-400/40">
+                                        <i class="fa-solid fa-minus text-cyan-400"></i>
+                                    </button>
+                                    <div class="flex-1 bg-[#0f1419] rounded-xl py-3 px-4 text-center border border-white/10">
+                                        <span id="copy-count" class="text-2xl font-black text-white">1</span>
+                                    </div>
+                                    <button type="button" onclick="incrementCopies()" class="w-12 h-12 bg-cyan-400/10 hover:bg-cyan-400/20 rounded-xl flex items-center justify-center transition-colors border border-cyan-400/20 hover:border-cyan-400/40">
+                                        <i class="fa-solid fa-plus text-cyan-400"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Orientation</label>
+                                <select id="orientation-select" class="option-select">
+                                    <option selected>Portrait</option>
+                                    <option>Landscape</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Paper Size</label>
+                                <div class="bg-[#0f1419] rounded-xl py-3 px-4 border border-white/10">
+                                    <span class="text-slate-300 text-sm font-bold">A4 Standard</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Sides</label>
+                                <select id="sides-select" class="option-select" onchange="updatePriceBreakdown()">
+                                    <option selected>Single Sided</option>
+                                    <option>Double Sided</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Price Breakdown</p>
+                            <p class="text-slate-400 text-xs" id="price-breakdown">Calculating...</p>
+                        </div>
+                        <button onclick="showPay()" class="btn-action px-10 py-4 rounded-2xl flex items-center justify-center space-x-3">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Proceed to Payment</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="state-printing" class="hidden flex-1 flex flex-col items-center justify-center text-center">
+                    <div class="w-16 h-16 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+                    <p class="text-cyan-400 font-black text-xs uppercase tracking-[0.2em]">Executing Job...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="camera-modal" class="fixed inset-0 flex items-center justify-center z-50 p-6 modal-overlay hidden">
+        <div class="bg-[#161c2d] border border-white/10 p-8 rounded-[2.5rem] max-w-2xl w-full shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-white font-black text-xl">Capture Photos</h3>
+                <button onclick="closeCameraModal()" class="text-slate-500 hover:text-red-400 transition-colors">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="bg-black rounded-2xl overflow-hidden mb-6" style="height: 400px;">
+                <video id="camera-video" class="w-full h-full object-cover" autoplay></video>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <p class="text-slate-500 text-sm"><span id="captured-count">0</span> photos captured</p>
+                <div class="flex space-x-4">
+                    <button onclick="capturePhoto()" class="btn-action px-8 py-4 rounded-2xl flex items-center space-x-3">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Capture</span>
+                    </button>
+                    <button onclick="finishCapture()" class="px-8 py-4 rounded-2xl bg-green-400/10 hover:bg-green-400/20 text-green-400 font-black transition-colors">
+                        <i class="fa-solid fa-check mr-2"></i>Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Previously Uploaded Files Modal -->
+    <div id="prev-files-modal" class="fixed inset-0 flex items-center justify-center z-50 p-6 modal-overlay hidden">
+        <div class="bg-[#161c2d] border border-white/10 rounded-[2.5rem] w-full shadow-2xl" style="max-width:560px; max-height:80vh; display:flex; flex-direction:column;">
+            <div class="flex items-center justify-between p-8 pb-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(139,92,246,0.15);">
+                        <i class="fa-solid fa-clock-rotate-left text-sm" style="color:#8b5cf6;"></i>
+                    </div>
+                    <h3 class="text-white font-black text-lg">Previously Uploaded Files</h3>
+                </div>
+                <button onclick="closePrevFilesModal()" class="text-slate-500 hover:text-red-400 transition-colors">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="prev-files-loading" class="flex items-center justify-center py-10">
+                <div class="w-8 h-8 border-4 border-purple-400 border-t-transparent rounded-full animate-spin"></div>
+            </div>
+            <div id="prev-files-empty" class="hidden flex flex-col items-center justify-center py-10 px-8 text-center">
+                <i class="fa-solid fa-folder-open text-4xl text-slate-700 mb-4"></i>
+                <p class="text-slate-500 text-sm font-bold">No previous uploads found</p>
+                <p class="text-slate-600 text-xs mt-1">Files you print will appear here</p>
+            </div>
+            <div id="prev-files-list" class="hidden overflow-y-auto px-8 pb-8 space-y-3" style="flex:1;"></div>
+        </div>
+    </div>
+
+    <!-- Payment Modal (Razorpay) -->
+    <div id="modal" class="fixed inset-0 flex items-center justify-center z-50 p-4 modal-overlay hidden">
+        <div class="bg-[#161c2d] border border-white/10 rounded-[2rem] w-full shadow-2xl text-center" style="max-width:420px;">
+
+            <!-- Order Summary -->
+            <div id="payment-view" class="p-8">
+                <div class="flex items-center justify-center mb-6 space-x-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(37,99,235,0.15);">
+                        <i class="fa-solid fa-receipt text-blue-400"></i>
+                    </div>
+                    <h3 class="text-white font-black text-xl">Order Summary</h3>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-5 mb-6 text-left space-y-3">
+                    <div class="flex justify-between text-slate-400 text-xs font-bold uppercase tracking-widest">
+                        <span>Details</span><span id="display-copies"></span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 border-t border-white/10">
+                        <span class="text-slate-400 text-sm font-bold uppercase tracking-widest">Total</span>
+                        <span class="text-3xl font-black text-cyan-400" id="total-price">Rs.0.00</span>
+                    </div>
+                </div>
+                <button id="razorpay-pay-btn" onclick="startRazorpayPayment()" class="btn-action w-full py-4 rounded-2xl text-sm flex items-center justify-center space-x-2">
+                    <img src="https://razorpay.com/favicon.ico" style="width:18px;height:18px;border-radius:4px;" alt="">
+                    <span>Pay with Razorpay</span>
+                </button>
+                <button onclick="hidePay()" class="w-full mt-3 text-[10px] font-bold text-slate-600 uppercase tracking-widest">Cancel</button>
+            </div>
+
+            <!-- Processing / Result -->
+            <div id="payment-processing-view" class="hidden p-8">
+                <div id="pay-spinner" class="flex flex-col items-center justify-center space-y-4 py-6">
+                    <div class="w-14 h-14 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-slate-400 text-xs font-black uppercase tracking-widest">Processing payment...</p>
+                </div>
+                <div id="pay-success" class="hidden flex flex-col items-center justify-center space-y-4 py-6">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background:rgba(16,185,129,0.15);">
+                        <i class="fa-solid fa-check text-green-400 text-2xl"></i>
+                    </div>
+                    <p class="text-green-400 font-black text-sm uppercase tracking-widest">Payment Successful!</p>
+                    <p class="text-slate-500 text-xs" id="pay-txn-id"></p>
+                </div>
+                <div id="pay-failed" class="hidden flex flex-col items-center justify-center space-y-4 py-6">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background:rgba(239,68,68,0.15);">
+                        <i class="fa-solid fa-xmark text-red-400 text-2xl"></i>
+                    </div>
+                    <p class="text-red-400 font-black text-sm uppercase tracking-widest">Payment Failed</p>
+                    <p class="text-slate-500 text-xs" id="pay-error-msg"></p>
+                    <button onclick="retryPayment()" class="btn-action px-8 py-3 rounded-2xl text-xs mt-2">Try Again</button>
+                    <button onclick="hidePay()" class="text-[10px] font-bold text-slate-600 uppercase tracking-widest mt-2">Cancel</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
